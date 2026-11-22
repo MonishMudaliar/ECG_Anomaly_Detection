@@ -1,0 +1,10 @@
+# Deep SVDD (FR-7). Network rules from plan section 6.3. center_eps, lr, weight_decay,
+# batch_size and max_epochs are NOT from the plan: they are starting guesses to tune on fold 9.
+init_from: autoencoder      # reuse the trained AE encoder, bias-free
+bias: false
+batchnorm_affine: false
+center_eps: 0.1
+lr: 1.0e-4
+weight_decay: 1.0e-6
+batch_size: 64
+max_epochs: 50

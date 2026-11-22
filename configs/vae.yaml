@@ -1,0 +1,13 @@
+# Variational autoencoder (FR-6). Starting point from plan section 6.3.
+channels: [12, 32, 64, 128]
+kernel_size: 7
+stride: 2
+padding: 3
+latent_dim: 32
+lr: 1.0e-3
+batch_size: 64
+max_epochs: 100            # not in the plan: upper bound, early stopping decides
+early_stopping_patience: 10
+beta: 1.0
+kl_warmup_epochs: 10
+n_latent_samples_at_scoring: 10
