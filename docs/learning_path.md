@@ -21,6 +21,8 @@ Time estimates assume you already write basic Python. Total is roughly 25–35 h
 
 ## Part A. Tools and engineering (Phase 0, ~4 h)
 
+📘 **Textbook chapter: [textbook/part_a_tools.md](textbook/part_a_tools.md)**, with explanations, examples, exercises and answers. The outline below is its summary. Do guide Step 0 (install uv) first, because the exercises need it.
+
 ### A1. Git basics (1 h)
 - **Why:** every task's "definition of done" includes a commit that names its FR ID.
 - **Learn:** `init`, `status`, `add`, `commit`, `log`, `diff`, `.gitignore`, branches. *Pro Git* (free online at git-scm.com/book), chapters 1–3.
