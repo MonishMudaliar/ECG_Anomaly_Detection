@@ -15,6 +15,33 @@ Learn each part just before its phase in `IMPLEMENTATION_GUIDE.md`. Revised 2026
 
 ---
 
+## Where to study (links)
+All free unless marked 📕 (book).
+
+| Part | Topic | Where |
+|---|---|---|
+| B1 | ECG basics | LITFL ECG Library: https://litfl.com/ecg-library/ (start with "ECG basics"), ECG Waves free textbook: https://ecgwaves.com/, Khan Academy (search "EKG basics"), 📕 *The ECG Made Easy* (Hampton), chapters 1–3 |
+| B2 | PTB-XL | Paper: https://www.nature.com/articles/s41597-020-0495-6, dataset page: https://physionet.org/content/ptb-xl/1.0.3/ |
+| B2 | WFDB | https://wfdb.readthedocs.io/ |
+| B3 | Table 1 | `tableone`: https://github.com/tompollard/tableone (README + example notebook) |
+| B3 | Reporting / cohort diagrams | TRIPOD+AI: https://www.tripod-statement.org/, STROBE (observational studies): https://www.strobe-statement.org/ |
+| B4 | pandas / NumPy | https://pandas.pydata.org/docs/user_guide/10min.html, https://numpy.org/doc/stable/user/absolute_beginners.html |
+| C1 | Signal processing | *Think DSP*: https://greenteapress.com/wp/think-dsp/, SciPy signal tutorial: https://docs.scipy.org/doc/scipy/tutorial/signal.html |
+| C3 | neurokit2 | https://neuropsychology.github.io/NeuroKit/ (ECG examples) |
+| D | Anomaly detection overview | Pang et al. review: https://arxiv.org/abs/2007.02500 |
+| D | Isolation Forest, metrics | scikit-learn user guide: https://scikit-learn.org/stable/user_guide.html ("Novelty and Outlier Detection", "Model evaluation") |
+| D | PR vs. ROC | Saito & Rehmsmeier: https://doi.org/10.1371/journal.pone.0118432 |
+| E | PyTorch | "Learn the Basics": https://pytorch.org/tutorials/beginner/basics/intro.html |
+| E | Deep learning | *Dive into Deep Learning*: https://d2l.ai/, *Deep Learning* book (ch. 14 autoencoders): https://www.deeplearningbook.org/ |
+| E | Conv arithmetic | https://arxiv.org/abs/1603.07285 |
+| F | Conformal prediction | Angelopoulos & Bates: https://arxiv.org/abs/2107.07511 |
+| G | Streamlit | https://docs.streamlit.io/ ("Get started") |
+| H | Model cards | Mitchell et al.: https://arxiv.org/abs/1810.03993 |
+
+**Optional courses** (good for medical data roles): *AI for Medicine* (DeepLearning.AI, Coursera), covering diagnosis, evaluation and interpretation; *Clinical Data Science* specialization (University of Colorado, Coursera), covering clinical data, cohorts and EHR basics. You can audit Coursera courses for free.
+
+---
+
 ## Part A. Tools ✅
 Done. The textbook chapter covers Git, uv, PowerShell, pytest/ruff, pre-commit and MLflow. The project now uses only Git, uv, pytest and ruff. The pre-commit and MLflow sections stay as general knowledge.
 
