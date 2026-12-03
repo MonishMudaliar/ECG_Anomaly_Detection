@@ -47,7 +47,7 @@ Requirement IDs this week: FR-1, FR-2, FR-3, FR-4, FR-5, FR-11
 
 ## D-004: MLflow local file store
 - Date: 2026-11-22
-- Status: decided
+- Status: superseded by D-006
 - Decision: Tracking URI is always set explicitly to `file:./mlruns`.
 - Why: The plan asks for a local file store; recent MLflow versions default to SQLite, so leaving it implicit would silently change the backend.
 - Alternatives considered: `sqlite:///mlflow.db` (fallback if the file store is removed).
@@ -58,6 +58,14 @@ Requirement IDs this week: FR-1, FR-2, FR-3, FR-4, FR-5, FR-11
 - Status: open
 - Decision: (to fill in during Phase 1, Step 1: which codes count, and whether likelihood-0 codes count)
 - Related IDs: FR-2
+
+## D-006: MLflow tracks to a local SQLite file
+- Date: 2026-12-03
+- Status: decided (supersedes D-004)
+- Decision: Tracking URI is always set explicitly to `sqlite:///mlflow.db`. Run commands from the project root. Artifacts still go to `./mlruns`. Both are git-ignored.
+- Why: The installed MLflow raises an error for the file store (`./mlruns`), which is in maintenance mode. SQLite is built into Python, needs no server and keeps everything local.
+- Alternatives considered: setting `MLFLOW_ALLOW_FILE_STORE=true` to keep the file store (no further updates, and the variable would be needed in every terminal).
+- Related IDs: NFR-3
 
 ---
 

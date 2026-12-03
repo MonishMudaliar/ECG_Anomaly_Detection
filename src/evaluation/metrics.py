@@ -5,5 +5,5 @@ What you write (input: scores + label table):
     - AUROC: strict normal vs. each of MI, STTC, CD, HYP.
     - Bootstrap 95% CIs (1000 resamples).
     - Label-shuffle sanity check: AUROC should be ~0.5.
-    - Log everything to MLflow (tracking URI file:./mlruns, decision D-004).
+    - Log everything to MLflow (tracking URI sqlite:///mlflow.db, decision D-006).
 """

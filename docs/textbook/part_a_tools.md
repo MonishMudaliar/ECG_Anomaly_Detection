@@ -289,7 +289,7 @@ Computers store decimals approximately. Use:
 import pytest
 
 assert 0.1 + 0.2 == pytest.approx(0.3)
-assert value == pytest.approx(0.0, abs=1e-3)   # set a tolerance when comparing with 0
+assert value == pytest.approx(0.0, abs=1e-3)  # set a tolerance when comparing with 0
 ```
 For arrays, `numpy.testing.assert_allclose(a, b, rtol=..., atol=...)` does the same job.
 
@@ -386,13 +386,13 @@ After thirty training runs you can't remember which settings gave which score. M
 | **Metric** | A number you measured; can change over steps | `val_loss`, `auroc` |
 | **Tag** | A label for organising | `champion=true` |
 | **Artifact** | A file produced by the run | a plot, saved weights |
-| **Tracking URI** | Where all of this is stored | `file:./mlruns` |
+| **Tracking URI** | Where the run records are stored | `sqlite:///mlflow.db` |
 
 ### Logging a run
 ```python
 import mlflow
 
-mlflow.set_tracking_uri("file:./mlruns")
+mlflow.set_tracking_uri("sqlite:///mlflow.db")
 mlflow.set_experiment("toy")
 
 with mlflow.start_run(run_name="first"):
@@ -409,11 +409,11 @@ The `with` block closes the run even if your code crashes.
 
 ### Viewing
 ```powershell
-.venv\Scripts\mlflow.exe ui --backend-store-uri ./mlruns
+.venv\Scripts\mlflow.exe ui --backend-store-uri sqlite:///mlflow.db
 ```
-Open http://127.0.0.1:5000. Run the command from the folder that contains `mlruns`, or you'll see an empty list. Stop it with Ctrl+C.
+Open http://127.0.0.1:5000. Run the command from the folder that contains `mlflow.db`, or you'll see an empty list. Stop it with Ctrl+C.
 
-Recent MLflow versions treat the file store as deprecated. If yours warns or refuses, read the message, record it in the decision log, and use `sqlite:///mlflow.db` if needed (decision D-004).
+**What is SQLite?** A database kept in one ordinary file. Support is built into Python, so there is no server to install. MLflow writes params, metrics and tags to `mlflow.db`, and saves artifact files under `mlruns\`. MLflow's older file store (using `./mlruns` as the tracking URI) is in maintenance mode and raises an error in current versions (decision D-006).
 
 ### Searching runs from code
 ```python
@@ -472,10 +472,10 @@ Try the questions first.
 
 ## Ready for Building?
 You're ready when you can, without looking:
-- [ ] commit a change and unstage a file
-- [ ] create an environment and add a package the pinned way
-- [ ] write a test, run it, and read a failure
-- [ ] log a run and find it in the MLflow UI
+- [x] commit a change and unstage a file
+- [x] create an environment and add a package the pinned way
+- [x] write a test, run it, and read a failure
+- [x] log a run and find it in the MLflow UI
 
 Next: [guide](../../IMPLEMENTATION_GUIDE.md) Phase 0, Step 3.
 

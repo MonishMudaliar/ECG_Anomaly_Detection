@@ -170,13 +170,13 @@ Fallback if the big download keeps failing: fetch each record's `.hea` and `.dat
 Test-Path data\raw\scp_statements.csv                              # True
 ```
 
-#### Step 5. MLflow (local file store)
-Recent MLflow versions default to a SQLite backend, so always set the URI explicitly to `file:./mlruns`, in code and on the command line. Smoke test:
+#### Step 5. MLflow (local SQLite file)
+MLflow tracks runs in a single local file, `mlflow.db` (decision D-006). SQLite is built into Python, so there's nothing to install. The older file store (`./mlruns` as the tracking URI) now raises an error. Always set the URI explicitly to `sqlite:///mlflow.db` and run from the project root. Smoke test:
 ```powershell
-.venv\Scripts\python.exe -c "import mlflow; mlflow.set_tracking_uri('file:./mlruns'); mlflow.set_experiment('phase0-smoke'); r = mlflow.start_run(); mlflow.log_param('hello', 1); mlflow.log_metric('x', 0.5); mlflow.end_run(); print('ok')"
-.venv\Scripts\mlflow.exe ui --backend-store-uri ./mlruns
+.venv\Scripts\python.exe -c "import mlflow; mlflow.set_tracking_uri('sqlite:///mlflow.db'); mlflow.set_experiment('phase0-smoke'); r = mlflow.start_run(); mlflow.log_param('hello', 1); mlflow.log_metric('x', 0.5); mlflow.end_run(); print('ok')"
+.venv\Scripts\mlflow.exe ui --backend-store-uri sqlite:///mlflow.db
 ```
-Open http://127.0.0.1:5000 and stop the server with Ctrl+C. If MLflow warns that the file store is deprecated, write that in the decision log. `sqlite:///mlflow.db` is the fallback, and it's already in `.gitignore`.
+The first run may print database setup messages. Open http://127.0.0.1:5000 and stop the server with Ctrl+C. Saved artifacts (plots, weights) go into `mlruns\`. Both are in `.gitignore`.
 
 **Check:** the `phase0-smoke` run shows up in the UI.
 
@@ -223,7 +223,7 @@ repos:
   - **D-001** Environments managed with uv (two venvs, pinned with `uv pip compile`).
   - **D-002** Python CLI (`python -m src.pipeline …`) instead of a Makefile, because the project runs on Windows.
   - **D-003** Download the full PTB-XL zip once and extract only `records100/` plus the two CSVs.
-  - **D-004** MLflow local file store at `./mlruns`, with the URI always set explicitly.
+  - **D-004** MLflow local file store (later superseded by **D-006**: SQLite at `sqlite:///mlflow.db`).
   - Add a **Parking lot** section at the bottom (see section 4).
 
 #### Step 8. Exit gate (you write this code)

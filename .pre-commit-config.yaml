@@ -1,6 +1,6 @@
 repos:
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.8.0          # run `pre-commit autoupdate` to bump to the latest
+    rev: v0.17.6          # run `pre-commit autoupdate` to bump to the latest
     hooks:
       - id: ruff
         args: [--fix]
