@@ -1,4 +1,0 @@
-# Isolation Forest (FR-5). Starting point from plan section 6.3.
-n_estimators: 300
-max_samples: 256
-contamination: auto         # threshold comes from conformal calibration instead

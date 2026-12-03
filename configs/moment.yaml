@@ -1,7 +1,0 @@
-# MOMENT zero-shot (FR-8). Runs in the .venv-moment environment.
-model_id: AutonLab/MOMENT-1-small
-task_name: reconstruction
-window_length: 512
-window_offsets: [0, 488]
-aggregate: mean             # also try: max
-batch_size: 64              # not in the plan: tune for speed/memory

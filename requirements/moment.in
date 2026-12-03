@@ -1,5 +1,0 @@
-# MOMENT environment (Python 3.11). Pin with:
-#   uv pip compile requirements\moment.in -o requirements\moment.txt --python-version 3.11
-momentfm
-pandas
-pyarrow

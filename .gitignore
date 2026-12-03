@@ -1,16 +1,15 @@
-# data and experiment outputs (never commit)
+# data and model outputs
 data/
-mlruns/
-mlflow.db
+models/
 
 # environments
 .venv*/
 
-# tool caches
+# caches
 __pycache__/
 .pytest_cache/
 .ruff_cache/
 .ipynb_checkpoints/
 
-# Word lock files (while the plan docx is open)
+# Office lock files
 ~$*

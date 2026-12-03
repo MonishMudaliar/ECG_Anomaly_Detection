@@ -1,3 +1,0 @@
-# Conformal threshold (FR-9). Plan section 6.4.
-alpha: 0.05
-calibration_split: val      # fold 9, strict normals only

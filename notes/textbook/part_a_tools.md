@@ -2,6 +2,8 @@
 
 The textbook chapter for Part A of [the learning path](../learning_path.md). About 4–5 hours including exercises.
 
+> **Lean-scope note (2026-12-03):** the project no longer uses pre-commit (A4) or MLflow (A5). Those sections are general knowledge you've already covered. In the project, you run `ruff` and `pytest` by hand, and results go into a CSV in `reports/`.
+
 | Chapter | Topic | Time |
 |---|---|---|
 | [A1](#a1-git) | Git | 1 h |
@@ -94,13 +96,13 @@ git switch master           # go back (yours may be called main)
 git merge try-denoising     # bring the work in
 ```
 
-### Commit messages in this project
-Name the requirement ID, so history traces back to the plan:
+### Commit messages
+Short, in the imperative, saying what changed:
 
 ```
-FR-3: add band-pass filter and train-only normalization
-FR-11: bootstrap confidence intervals for AUROC
-chore: phase 0 setup
+Add band-pass filter and train-only normalization
+Add bootstrap confidence intervals for AUROC
+Fix lead order when loading CSV uploads
 ```
 
 ### Exercise A1
@@ -363,7 +365,7 @@ What happens on `git commit`:
 2. Break the formula and read the failure output.
 3. Add an `f_to_c` function and a round-trip test using `pytest.approx`.
 4. Add `import os` without using it. Run `ruff check .`, then `--fix`.
-5. Copy the project's `.pre-commit-config.yaml` into the sandbox, run `pre-commit install` (use `.venv\Scripts\pre-commit.exe`), write badly formatted code, and try to commit it.
+5. Write a `.pre-commit-config.yaml` with the ruff hooks in the sandbox, run `pre-commit install` (use `.venv\Scripts\pre-commit.exe`), write badly formatted code, and try to commit it.
 
 ### Self-check
 1. Why does pytest exit with code 5 on an empty `tests` folder?
@@ -413,7 +415,7 @@ The `with` block closes the run even if your code crashes.
 ```
 Open http://127.0.0.1:5000. Run the command from the folder that contains `mlflow.db`, or you'll see an empty list. Stop it with Ctrl+C.
 
-**What is SQLite?** A database kept in one ordinary file. Support is built into Python, so there is no server to install. MLflow writes params, metrics and tags to `mlflow.db`, and saves artifact files under `mlruns\`. MLflow's older file store (using `./mlruns` as the tracking URI) is in maintenance mode and raises an error in current versions (decision D-006).
+**What is SQLite?** A database kept in one ordinary file. Support is built into Python, so there is no server to install. MLflow writes params, metrics and tags to `mlflow.db`, and saves artifact files under `mlruns\`. MLflow's older file store (using `./mlruns` as the tracking URI) is in maintenance mode and raises an error in current versions.
 
 ### Searching runs from code
 ```python
@@ -477,7 +479,7 @@ You're ready when you can, without looking:
 - [x] write a test, run it, and read a failure
 - [x] log a run and find it in the MLflow UI
 
-Next: [guide](../../IMPLEMENTATION_GUIDE.md) Phase 0, Step 3.
+Next: [the implementation guide](../IMPLEMENTATION_GUIDE.md), Phase 1.
 
 ## Further reading
 - *Pro Git*, chapters 1–3: https://git-scm.com/book
