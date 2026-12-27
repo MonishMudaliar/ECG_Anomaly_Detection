@@ -16,7 +16,7 @@
 | Users upload files in the wrong format | Checks for leads, length, units and flat leads, each with a clear message |
 | "Not flagged" could be read as "healthy" | The app says next to the result that more than half of abnormal ECGs are missed |
 | The plotting library tried to open a desktop window inside the web server | Found by the app test; switched it to drawing without a window |
-| By default the app was reachable from the whole network | Limited to this computer in `.streamlit/config.toml` |
+| By default the app was reachable from the whole network | Run locally with `--server.address localhost` |
 
 ## Questions
 

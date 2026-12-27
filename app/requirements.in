@@ -1,0 +1,13 @@
+# Packages for the hosted app only (Streamlit Community Cloud: Linux, Python 3.12). Pin with:
+#   uv pip compile app/requirements.in -c requirements.txt -o app/requirements.txt --python-version 3.12 --python-platform x86_64-manylinux_2_28
+# For work on this project, install the main requirements.txt instead.
+wfdb
+numpy
+pandas
+scipy
+neurokit2
+scikit-learn
+matplotlib
+streamlit
+# CPU build: the default Linux build adds several GB of GPU libraries.
+torch @ https://download.pytorch.org/whl/cpu/torch-2.15.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl

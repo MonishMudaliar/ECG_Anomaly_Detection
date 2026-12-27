@@ -38,10 +38,12 @@ Each one could reasonably have gone another way.
 - [ ] Then tick the phases in the [guide](notes/IMPLEMENTATION_GUIDE.md)
 
 ## 5. Try the app
-Run `.venv\Scripts\streamlit.exe run app\app.py`.
+Run `.venv\Scripts\streamlit.exe run app\app.py --server.address localhost`.
 - [ ] Go through all six examples, including the missed one and the false alarm
 - [ ] Upload a file from `app/samples/` as a CSV
 - [ ] Record a short GIF for the README (optional)
+- [ ] Put it online at [share.streamlit.io](https://share.streamlit.io): repository `MonishMudaliar/ECG_Anomaly_Detection`, branch `main`, file `app/app.py`, and **Python 3.12** under Advanced settings (the pinned PyTorch file needs exactly 3.12)
+- [ ] Open the public link in a private browser window, go through the examples, then add the link to the README
 
 ## 6. Prepare for interviews
 - [ ] Say the 30-second and 2-minute pitches aloud ([interview/README.md](notes/interview/README.md))

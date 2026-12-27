@@ -2,6 +2,20 @@
 
 Newest first. One entry per session: what was done, decisions, problems, next step. This is a summary, not a transcript. Leave out credentials and personal details, because this file is pushed to GitHub.
 
+## 2026-12-27: App prepared for Streamlit Community Cloud
+**Device:** the same Windows 11 laptop, same day
+**Asked for:** put the demo app online.
+
+**Done**
+- `app/requirements.txt`: only what the app needs, pinned to the main versions, for Linux and Python 3.12 with CPU PyTorch.
+- Removed the localhost address from `.streamlit/config.toml`, in case it blocks hosting; local runs pass `--server.address localhost` instead.
+- The upload note now says not to upload real patient data.
+- Tested from the Git files alone in a clean Windows environment: all six examples work without the dataset. Linux itself is untested; only the availability of its packages was checked.
+
+**Decision:** Streamlit Community Cloud, not Vercel, because Streamlit needs a server that stays on and PyTorch is large.
+
+**Next:** deploy (steps in [CHECKLIST.md](../CHECKLIST.md)), then add the link to the README.
+
 ## 2026-12-27: Phase 5 built, project complete
 **Device:** the same Windows 11 laptop, same day
 **Asked for:** complete the remaining phases, write a checklist of what to review, push everything.
@@ -14,7 +28,7 @@ Newest first. One entry per session: what was done, decisions, problems, next st
 
 **Problems found and fixed**
 - The app could crash because matplotlib tried to use a desktop window. It now draws without one.
-- Streamlit was reachable from the network by default. `.streamlit/config.toml` limits it to this computer.
+- Streamlit was reachable from the network by default. Local runs now use `--server.address localhost`.
 
 **Open:** everything in the checklist, above all the review of the 20 heatmaps and whether `notes/` should be public.
 

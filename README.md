@@ -58,7 +58,7 @@ Test fold, scored once after the [analysis plan](notes/PHASE4_PLAN.md) was fixed
 Shows the score, the alert, the error heatmap and out-of-range measurements for six bundled examples (including a missed case and a false alarm), a PTB-XL test record or an uploaded CSV. It needs no dataset download:
 
 ```powershell
-.venv\Scripts\streamlit.exe run app\app.py
+.venv\Scripts\streamlit.exe run app\app.py --server.address localhost
 ```
 
 ## Setup

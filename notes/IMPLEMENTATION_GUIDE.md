@@ -97,7 +97,7 @@ ECG_Anomaly/
 .venv\Scripts\ruff.exe format .
 .venv\Scripts\python.exe -m src.train          # autoencoder training
 .venv\Scripts\jupyter.exe lab
-.venv\Scripts\streamlit.exe run app\app.py
+.venv\Scripts\streamlit.exe run app\app.py --server.address localhost
 ```
 
 ---

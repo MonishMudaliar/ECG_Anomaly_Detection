@@ -1,4 +1,7 @@
-"""Demo app. Run from the project root: streamlit run app/app.py"""
+"""Demo app. Run from the project root:
+
+streamlit run app/app.py --server.address localhost
+"""
 
 import sys
 from pathlib import Path
@@ -69,7 +72,7 @@ def choose_ecg():
 
     st.sidebar.caption(
         f"1,000 rows (10 s at 100 Hz) in mV, with columns {', '.join(LEADS)}. "
-        "Do not upload recordings that identify a patient."
+        "**Do not upload real patient data:** on a hosted copy, the file is sent to that server."
     )
     file = st.sidebar.file_uploader("CSV file", type="csv")
     return None if file is None else (read_ecg_csv(file), file.name)
