@@ -1,0 +1,49 @@
+model,split,comparison,metric,value,ci_low,ci_high,n_abnormal,n_normal
+autoencoder,val,any abnormal,AUROC,0.7904,0.7706,0.8099,1191,914
+autoencoder,val,any abnormal,AUPRC,0.8487,0.8276,0.8684,1191,914
+autoencoder,val,MI,AUROC,0.8057,0.7814,0.8315,540,914
+autoencoder,val,MI,AUPRC,0.7655,0.7303,0.8000,540,914
+autoencoder,val,STTC,AUROC,0.7880,0.7603,0.8149,523,914
+autoencoder,val,STTC,AUPRC,0.7348,0.6923,0.7717,523,914
+autoencoder,val,CD,AUROC,0.8639,0.8416,0.8841,459,914
+autoencoder,val,CD,AUPRC,0.8106,0.7764,0.8421,459,914
+autoencoder,val,HYP,AUROC,0.9069,0.8861,0.9261,267,914
+autoencoder,val,HYP,AUPRC,0.7810,0.7249,0.8277,267,914
+autoencoder,val,NORM + another class,AUROC,0.6354,0.5618,0.7144,41,914
+autoencoder,val,NORM + another class,AUPRC,0.0775,0.0471,0.1500,41,914
+autoencoder_relative,val,any abnormal,AUROC,0.8204,0.8014,0.8385,1191,914
+autoencoder_relative,val,any abnormal,AUPRC,0.8563,0.8328,0.8781,1191,914
+autoencoder_relative,val,MI,AUROC,0.8753,0.8561,0.8933,540,914
+autoencoder_relative,val,MI,AUPRC,0.8085,0.7718,0.8453,540,914
+autoencoder_relative,val,STTC,AUROC,0.8292,0.8041,0.8521,523,914
+autoencoder_relative,val,STTC,AUPRC,0.7406,0.6956,0.7830,523,914
+autoencoder_relative,val,CD,AUROC,0.8741,0.8521,0.8942,459,914
+autoencoder_relative,val,CD,AUPRC,0.7876,0.7442,0.8296,459,914
+autoencoder_relative,val,HYP,AUROC,0.7921,0.7565,0.8288,267,914
+autoencoder_relative,val,HYP,AUPRC,0.5947,0.5255,0.6667,267,914
+autoencoder_relative,val,NORM + another class,AUROC,0.6365,0.5516,0.7129,41,914
+autoencoder_relative,val,NORM + another class,AUPRC,0.0681,0.0441,0.1149,41,914
+isolation_forest,val,any abnormal,AUROC,0.7654,0.7444,0.7849,1191,914
+isolation_forest,val,any abnormal,AUPRC,0.8136,0.7888,0.8383,1191,914
+isolation_forest,val,MI,AUROC,0.7944,0.7696,0.8185,540,914
+isolation_forest,val,MI,AUPRC,0.6983,0.6530,0.7423,540,914
+isolation_forest,val,STTC,AUROC,0.7490,0.7207,0.7765,523,914
+isolation_forest,val,STTC,AUPRC,0.6600,0.6167,0.7036,523,914
+isolation_forest,val,CD,AUROC,0.8187,0.7940,0.8421,459,914
+isolation_forest,val,CD,AUPRC,0.7274,0.6867,0.7685,459,914
+isolation_forest,val,HYP,AUROC,0.8786,0.8518,0.9007,267,914
+isolation_forest,val,HYP,AUPRC,0.7180,0.6567,0.7729,267,914
+isolation_forest,val,NORM + another class,AUROC,0.6141,0.5325,0.7051,41,914
+isolation_forest,val,NORM + another class,AUPRC,0.0635,0.0413,0.1101,41,914
+age_only,val,any abnormal,AUROC,0.7802,0.7600,0.7985,1191,914
+age_only,val,any abnormal,AUPRC,0.8138,0.7881,0.8365,1191,914
+age_only,val,MI,AUROC,0.8126,0.7886,0.8358,540,914
+age_only,val,MI,AUPRC,0.7106,0.6685,0.7521,540,914
+age_only,val,STTC,AUROC,0.7895,0.7639,0.8146,523,914
+age_only,val,STTC,AUPRC,0.6795,0.6316,0.7243,523,914
+age_only,val,CD,AUROC,0.8156,0.7884,0.8403,459,914
+age_only,val,CD,AUPRC,0.7061,0.6603,0.7535,459,914
+age_only,val,HYP,AUROC,0.7728,0.7399,0.8081,267,914
+age_only,val,HYP,AUPRC,0.5359,0.4691,0.6092,267,914
+age_only,val,NORM + another class,AUROC,0.5019,0.4128,0.5921,41,914
+age_only,val,NORM + another class,AUPRC,0.0517,0.0332,0.1011,41,914

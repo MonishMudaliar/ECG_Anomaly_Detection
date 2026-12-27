@@ -285,8 +285,8 @@ Use Mitchell et al. (2019) as a guide. Short sections: intended use (research an
 
 ## Progress checklist
 - [x] Phase 0: setup and data
-- [ ] Phase 1: load, labels, splits, cohort diagram, Table 1, EDA, preprocessing + tests
-- [ ] Phase 2: features, Isolation Forest, evaluation module, interpretation
-- [ ] Phase 3: autoencoder, loss curves, heatmaps, per-lead error by class
+- [ ] Phase 1: load, labels, splits, cohort diagram, Table 1, EDA, preprocessing + tests (built 2026-12-27, to be reviewed)
+- [ ] Phase 2: features, Isolation Forest, evaluation module, interpretation (built 2026-12-27, to be reviewed)
+- [ ] Phase 3: autoencoder, loss curves, heatmaps, per-lead error by class (built 2026-12-27, to be reviewed)
 - [ ] Phase 4: conformal τ, final fold-10 results, subgroups, error analysis
 - [ ] Phase 5: README, model card, demo app, fresh-clone check
