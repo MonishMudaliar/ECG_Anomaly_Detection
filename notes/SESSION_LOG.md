@@ -10,13 +10,17 @@ Newest first. One entry per session: what was done, decisions, problems, next st
 - `app/requirements.txt`: only what the app needs, pinned to the main versions, for Linux with CPU PyTorch.
 - Removed the localhost address from `.streamlit/config.toml`, in case it blocks hosting; local runs pass `--server.address localhost` instead.
 - The upload note now says not to upload real patient data.
-- Tested from the Git files alone in a clean Windows environment: all six examples work without the dataset. Linux itself is untested; only the availability of its packages was checked.
+- Tested from the Git files alone in a clean Windows environment: all six examples work without the dataset. Linux could not be tested here, only the availability of its packages.
 
 **Problem:** the first cloud build failed while installing packages. The visible log did not show the cause. Most likely the app was created with a Python other than 3.12, which the PyTorch pin could not handle (reproduced for 3.13 and 3.14). It now lists one PyTorch file per version, and the app runs on 3.12, 3.13 and 3.14.
 
-**Decision:** Streamlit Community Cloud, not Vercel, because Streamlit needs a server that stays on and PyTorch is large.
+**Result:** after the fix the app built and runs online.
 
-**Next:** deploy (steps in [CHECKLIST.md](../CHECKLIST.md)), then add the link to the README.
+**Decisions**
+- Streamlit Community Cloud, not Vercel, because Streamlit needs a server that stays on and PyTorch is large.
+- The online app offers the six examples and CSV upload only. PTB-XL test records need the dataset, which is not in Git.
+
+**Next:** check the public link in a private window, add it to the README, then work through [CHECKLIST.md](../CHECKLIST.md).
 
 ## 2026-12-27: Phase 5 built, project complete
 **Device:** the same Windows 11 laptop, same day

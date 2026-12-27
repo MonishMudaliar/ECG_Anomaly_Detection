@@ -55,7 +55,7 @@ Test fold, scored once after the [analysis plan](notes/PHASE4_PLAN.md) was fixed
 ## Demo app
 ![The demo app showing a flagged ECG](reports/figures/app.png)
 
-Shows the score, the alert, the error heatmap and out-of-range measurements for six bundled examples (including a missed case and a false alarm), a PTB-XL test record or an uploaded CSV. It needs no dataset download:
+Shows the score, the alert, the error heatmap and out-of-range measurements for six bundled examples (including a missed case and a false alarm) or an uploaded CSV. It needs no dataset download; with the dataset in `data/raw`, any PTB-XL test record can be chosen too. It also runs on Streamlit Community Cloud. To run it locally:
 
 ```powershell
 .venv\Scripts\streamlit.exe run app\app.py --server.address localhost
