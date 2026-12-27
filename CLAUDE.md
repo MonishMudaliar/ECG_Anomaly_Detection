@@ -10,8 +10,8 @@ The plan is `notes/IMPLEMENTATION_GUIDE.md`. Work happens on several devices, an
 - Keep credentials and personal details out of both files; they are pushed to GitHub.
 
 **Rules that must not be broken**
-- Fold 10 is used once, in Phase 4. Before that, never pass `final=True` to `get_split` or score, plot or tune on test signals.
+- Fold 10 was scored once, on 2026-12-27 (`reports/final_scores.csv`). Do not rescore it, and do not change models, thresholds or the main score (autoencoder MSE) because of its results.
 - Fit anything learned from data (normalization, scalers, models, imputation) on analysed train strict normals only.
-- `data/` and `models/` are not in Git. Rebuild them with the commands in `README.md`.
+- `data/` is not in Git; rebuild it with the commands in `README.md`. `models/` is tracked: do not retrain over the final weights.
 
 **Checks:** `.venv\Scripts\python.exe -m pytest -q`, `.venv\Scripts\ruff.exe check .`, `.venv\Scripts\ruff.exe format .`

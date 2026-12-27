@@ -1,9 +1,10 @@
 """Clinical features measured on the filtered ECG, for the interpretable baseline.
 
 ``python -m src.features`` caches the train and validation features. Test-fold features are only
-built in Phase 4, with ``build("test", final=True)``.
+built for Phase 4, with ``--test``.
 """
 
+import sys
 import warnings
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -146,7 +147,8 @@ def out_of_range(features: pd.Series, ranges: pd.DataFrame) -> pd.DataFrame:
 
 
 if __name__ == "__main__":
-    for name in ("train", "val"):
-        table = build(name)
+    # "--test" rebuilds the test-fold features on a new device, for notebook 04.
+    for name in ("test",) if "--test" in sys.argv else ("train", "val"):
+        table = build(name, final=name == "test")
         print(f"{name}: {len(table)} records; missing (%):")
         print((table[list(FLAGS)].mean() * 100).round(2).to_string())

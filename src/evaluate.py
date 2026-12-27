@@ -124,3 +124,75 @@ def format_results(results: pd.DataFrame) -> pd.DataFrame:
         index="comparison", columns=["model", "metric"], values="text"
     )
     return table.reindex(results["comparison"].unique())
+
+
+def flag_rate(
+    flagged: pd.Series, patients: pd.Series, n_resamples: int = 1000, seed: int = SEED
+) -> dict[str, float]:
+    """Share of records flagged, with a patient-bootstrap 95% CI.
+
+    This is the false-alarm rate when given normals, and the sensitivity when given abnormals.
+    """
+    values = np.asarray(flagged, dtype=float)
+    codes, unique = pd.factorize(np.asarray(patients))
+    totals = np.bincount(codes, weights=values)
+    counts = np.bincount(codes)
+    rng = np.random.default_rng(seed)
+    draws = rng.integers(len(unique), size=(n_resamples, len(unique)))
+    low, high = np.percentile(totals[draws].sum(1) / counts[draws].sum(1), [2.5, 97.5])
+    return {"rate": values.mean(), "ci_low": low, "ci_high": high, "n": len(values)}
+
+
+def same_age_auroc(
+    labels: np.ndarray, score_and_age: np.ndarray, sample_weight: np.ndarray | None = None
+) -> float:
+    """AUROC that only compares an abnormal with normals of the same 5-year age band.
+
+    Takes a two-column array (score, age), so it can be passed to ``bootstrap_ci``. Each band
+    counts in proportion to its number of abnormal-normal pairs.
+    """
+    labels = np.asarray(labels, dtype=bool)
+    scores, band = score_and_age[:, 0], score_and_age[:, 1] // 5
+    weights = np.ones(len(labels)) if sample_weight is None else np.asarray(sample_weight)
+    total = pairs = 0.0
+    for b in np.unique(band):
+        rows = (band == b) & (weights > 0)
+        n_pairs = weights[rows & labels].sum() * weights[rows & ~labels].sum()
+        if n_pairs:
+            total += n_pairs * roc_auc_score(
+                labels[rows], scores[rows], sample_weight=weights[rows]
+            )
+            pairs += n_pairs
+    return total / pairs
+
+
+def predictive_values(sensitivity: float, false_alarm_rate: float, prevalence: float) -> dict:
+    """PPV and NPV when the given share of patients is abnormal."""
+    true_pos, false_pos = sensitivity * prevalence, false_alarm_rate * (1 - prevalence)
+    true_neg, false_neg = (1 - false_alarm_rate) * (1 - prevalence), (1 - sensitivity) * prevalence
+    return {"PPV": true_pos / (true_pos + false_pos), "NPV": true_neg / (true_neg + false_neg)}
+
+
+def beat_part_error(squared_error: np.ndarray, r_peaks: list[np.ndarray]) -> pd.DataFrame:
+    """Mean error per record in the P, QRS and ST-T parts of the beat, from (N, time, lead) error.
+
+    QRS is within 60 ms of the R peak, ST-T from 80 to 400 ms after it, and P from 240 to 80 ms
+    before it. The first and last 0.5 s are left out, because filtering is unreliable there.
+    """
+    offsets = {"QRS": (-6, 7), "ST-T": (8, 41), "P": (-24, -7)}
+    per_time = squared_error.mean(axis=2)
+    n_time = per_time.shape[1]
+    rows = []
+    for error, peaks in zip(per_time, r_peaks, strict=True):
+        taken = np.zeros(n_time, dtype=bool)
+        taken[:50] = taken[-50:] = True
+        row = {}
+        for part, (start, end) in offsets.items():
+            mask = np.zeros(n_time, dtype=bool)
+            for r in peaks:
+                mask[max(0, r + start) : max(0, r + end)] = True
+            mask &= ~taken
+            taken |= mask
+            row[part] = error[mask].mean() if mask.any() else np.nan
+        rows.append(row)
+    return pd.DataFrame(rows)[["P", "QRS", "ST-T"]]

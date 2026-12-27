@@ -2,6 +2,41 @@
 
 Newest first. One entry per session: what was done, decisions, problems, next step. This is a summary, not a transcript. Leave out credentials and personal details, because this file is pushed to GitHub.
 
+## 2026-12-27: Phase 5 built, project complete
+**Device:** the same Windows 11 laptop, same day
+**Asked for:** complete the remaining phases, write a checklist of what to review, push everything.
+
+**Done**
+- `src/predict.py` and `app/app.py`: demo app with six examples (median-scoring test records, including a miss and a false alarm), test records and CSV upload. 9 new tests, 60 in total, all passing. Viewed in a browser.
+- [MODEL_CARD.md](../MODEL_CARD.md), [CHECKLIST.md](../CHECKLIST.md), README final version, [interview/phase_5_communication.md](interview/phase_5_communication.md).
+- `models/` is now tracked, so the app and notebooks work from a clone without retraining.
+- Fresh-clone check: followed the README in a new folder and compared the numbers.
+
+**Problems found and fixed**
+- The app could crash because matplotlib tried to use a desktop window. It now draws without one.
+- Streamlit was reachable from the network by default. `.streamlit/config.toml` limits it to this computer.
+
+**Open:** everything in the checklist, above all the review of the 20 heatmaps and whether `notes/` should be public.
+
+**Next:** external validation on another ECG dataset, if you extend the project.
+
+## 2026-12-27: Phase 4 built, study notes added
+**Device:** the same Windows 11 laptop, same day
+**Asked for:** Phase 4 with the MSE autoencoder; a glossary of all terms and models; interview preparation for each phase.
+
+**Done**
+- Wrote [PHASE4_PLAN.md](PHASE4_PLAN.md) first, rehearsed the notebook on validation split in two, then scored fold 10 once.
+- `src/calibrate.py`, `src/final.py`, more in `src/evaluate.py`; 9 new tests, 51 in total, all passing.
+- `notebooks/04_evaluation.ipynb`, `reports/final_scores.csv`, `reports/subgroups.csv`, `reports/heatmap_review.pdf`.
+- README: final results and limitations.
+- [textbook/glossary.md](textbook/glossary.md) and [interview/](interview/README.md), one file per phase.
+
+**Results (test):** AUROC 0.78 (0.76–0.80), the same as age alone; 0.76 against 0.55 at the same age. 5.4% false alarms, 41% of abnormal ECGs caught (Isolation Forest 33%). Weak below age 40, 13% false alarms from 75, misses subtle T-wave changes. Heatmap error in the expected part in 9 of 20.
+
+**Open:** a person has not yet reviewed the 20 heatmaps.
+
+**Next:** Phase 5, model card and demo app.
+
 ## 2026-12-27: Phase 3 built
 **Device:** the same Windows 11 laptop, same day
 **Asked for:** read the detailed implementation plan and build the autoencoder.

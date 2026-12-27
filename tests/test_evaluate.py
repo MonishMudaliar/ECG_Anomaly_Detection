@@ -64,3 +64,36 @@ def test_evaluate_keeps_mixed_records_apart(tmp_path):
     ev.save_results(results, path)
     ev.save_results(results, path)
     assert len(pd.read_csv(path)) == len(results)
+
+
+def test_flag_rate():
+    result = ev.flag_rate(pd.Series([True, False, False, False] * 50), pd.Series(range(200)), 200)
+    assert result["rate"] == 0.25
+    assert result["ci_low"] < 0.25 < result["ci_high"]
+
+
+def test_same_age_auroc_removes_an_age_effect():
+    rng = np.random.default_rng(0)
+    age = rng.uniform(20, 90, 6000)
+    labels = rng.uniform(size=6000) < (age - 10) / 100  # older patients are abnormal more often
+    only_age = age + rng.normal(size=6000)
+    assert roc_auc_score(labels, only_age) > 0.65
+    assert ev.same_age_auroc(labels, np.c_[only_age, age]) == pytest.approx(0.5, abs=0.04)
+    real = only_age + 100 * labels
+    assert ev.same_age_auroc(labels, np.c_[real, age]) == 1.0
+
+
+def test_predictive_values_by_hand():
+    # 1,000 people, 10% abnormal: 40 true and 45 false alarms; 855 true and 60 false negatives.
+    values = ev.predictive_values(0.4, 0.05, 0.1)
+    assert values["PPV"] == pytest.approx(40 / 85)
+    assert values["NPV"] == pytest.approx(855 / 915)
+
+
+def test_beat_part_error_finds_the_right_part():
+    error = np.zeros((3, 1000, 12))
+    peaks = [np.array([200, 500])] * 3
+    error[0, 198:203] = 1  # QRS
+    error[1, 520:535] = 1  # ST-T
+    error[2, 180:190] = 1  # P
+    assert ev.beat_part_error(error, peaks).idxmax(axis=1).tolist() == ["QRS", "ST-T", "P"]

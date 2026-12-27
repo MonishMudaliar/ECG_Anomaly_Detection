@@ -1,0 +1,6 @@
+[server]
+# Only reachable from this computer. Hosting services set their own address.
+address = "localhost"
+
+[browser]
+gatherUsageStats = false

@@ -13,6 +13,8 @@ Learn each part just before its phase in `IMPLEMENTATION_GUIDE.md`. Revised 2026
 | 4 Clinical evaluation | Part F | ~5 h |
 | 5 Communicate | Parts G and H | ~4 h |
 
+**Also in these notes:** the [glossary](textbook/glossary.md) defines every term used in the project, and [interview/](interview/README.md) has questions and answers for each phase.
+
 ---
 
 ## Where to study (links)
