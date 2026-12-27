@@ -5,7 +5,8 @@ The code is finished and tested. These need a person. Tick them off as you go.
 ## 1. Must do before showing the project to anyone
 - [ ] **Review the 20 heatmaps** in [reports/heatmap_review.pdf](reports/heatmap_review.pdf). For each, note whether the coloured region makes sense for the diagnosis. So far only an automatic check was done (9 of 20). *About 45 min*
 - [ ] **Read the [README](README.md) on GitHub** as if you were a recruiter. Do the images load, and is the result clear in 30 seconds? *10 min*
-- [ ] **Decide whether `notes/` should be public.** It holds your interview answers and study notes, and anyone can read it if the repository is public. The guide calls these notes private. *5 min*
+- [ ] **Make the repository public** when you are ready. It is private now, so recruiters cannot open it (GitHub → Settings → General → Change visibility). *2 min*
+- [ ] **Before that, decide whether `notes/` should be public.** It holds your interview answers and study notes, and the guide calls them private. Deleting the folder later does not remove it from the Git history. If you want it private, sort that out first: for example, publish a new repository without `notes/`. The README links to `notes/PHASE4_PLAN.md`, so keep that one file. *15 min*
 - [ ] **Read [MODEL_CARD.md](MODEL_CARD.md)** and check that you agree with every statement. *10 min*
 - [ ] **Add a licence** if others may reuse your code (MIT is common). *5 min*
 

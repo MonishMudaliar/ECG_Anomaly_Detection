@@ -10,7 +10,7 @@ Newest first. One entry per session: what was done, decisions, problems, next st
 - `src/predict.py` and `app/app.py`: demo app with six examples (median-scoring test records, including a miss and a false alarm), test records and CSV upload. 9 new tests, 60 in total, all passing. Viewed in a browser.
 - [MODEL_CARD.md](../MODEL_CARD.md), [CHECKLIST.md](../CHECKLIST.md), README final version, [interview/phase_5_communication.md](interview/phase_5_communication.md).
 - `models/` is now tracked, so the app and notebooks work from a clone without retraining.
-- Fresh-clone check: followed the README in a new folder and compared the numbers.
+- Fresh-clone check: rebuilt everything in a new folder on the CPU. All tests and notebooks ran, and all 96 results matched to within 0.0001.
 
 **Problems found and fixed**
 - The app could crash because matplotlib tried to use a desktop window. It now draws without one.
