@@ -7,10 +7,12 @@ Newest first. One entry per session: what was done, decisions, problems, next st
 **Asked for:** put the demo app online.
 
 **Done**
-- `app/requirements.txt`: only what the app needs, pinned to the main versions, for Linux and Python 3.12 with CPU PyTorch.
+- `app/requirements.txt`: only what the app needs, pinned to the main versions, for Linux with CPU PyTorch.
 - Removed the localhost address from `.streamlit/config.toml`, in case it blocks hosting; local runs pass `--server.address localhost` instead.
 - The upload note now says not to upload real patient data.
 - Tested from the Git files alone in a clean Windows environment: all six examples work without the dataset. Linux itself is untested; only the availability of its packages was checked.
+
+**Problem:** the first cloud build failed while installing packages. The visible log did not show the cause. Most likely the app was created with a Python other than 3.12, which the PyTorch pin could not handle (reproduced for 3.13 and 3.14). It now lists one PyTorch file per version, and the app runs on 3.12, 3.13 and 3.14.
 
 **Decision:** Streamlit Community Cloud, not Vercel, because Streamlit needs a server that stays on and PyTorch is large.
 

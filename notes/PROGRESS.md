@@ -40,7 +40,7 @@ uv pip install --python .venv\Scripts\python.exe "torch==2.15.0+cu132" --index-u
 When you stop work, commit and push. When you start on another device, pull first.
 
 ## Hosted app
-Ready for Streamlit Community Cloud, not deployed yet (needs your sign-in; steps in the checklist). It installs `app/requirements.txt`, a short Linux list with CPU PyTorch, instead of the main one. When a main pin changes, recompile it with the command in `app/requirements.in`. A push to `main` updates the hosted app.
+Being deployed on Streamlit Community Cloud (steps in the checklist). The first build failed while installing packages; a fix is pushed, result not confirmed yet. It installs `app/requirements.txt`, a short Linux list with CPU PyTorch, instead of the main one. When a main pin changes, recompile it with the command in `app/requirements.in`. A push to `main` updates the hosted app.
 
 ## For you to do
 Everything is in [CHECKLIST.md](../CHECKLIST.md).
