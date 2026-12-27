@@ -43,7 +43,7 @@ Run `.venv\Scripts\streamlit.exe run app\app.py --server.address localhost`.
 - [ ] Upload a file from `app/samples/` as a CSV
 - [ ] Record a short GIF for the README (optional)
 - [x] Put it online at [share.streamlit.io](https://share.streamlit.io): repository `MonishMudaliar/ECG_Anomaly_Detection`, branch `main`, file `app/app.py`, Python 3.12, 3.13 or 3.14
-- [ ] Open the public link in a private browser window, go through the examples, then add the link to the README
+- [ ] Go through the examples in the [live demo](https://ecganomalydetection-monish.streamlit.app/), and open it shortly before interviews because it goes to sleep when unused
 
 ## 6. Prepare for interviews
 - [ ] Say the 30-second and 2-minute pitches aloud ([interview/README.md](notes/interview/README.md))

@@ -2,6 +2,8 @@
 
 Unsupervised anomaly detection on 12-lead ECGs. The models learn what a normal ECG looks like from healthy recordings only, then score new ECGs by how far they deviate. The analysis covers cohort definition, an interpretable baseline, a deep model that shows *where* an ECG looks abnormal, and evaluation by diagnostic group, age and sex.
 
+**[Live demo](https://ecganomalydetection-monish.streamlit.app/)**
+
 > **Research and demonstration only. Not a medical device.** Not for diagnosis or patient care.
 
 ## Status
@@ -53,9 +55,11 @@ Test fold, scored once after the [analysis plan](notes/PHASE4_PLAN.md) was fixed
 ![Conduction disturbance: the model expects a narrow QRS where the recording has a broad one](reports/figures/heatmap_cd.png)
 
 ## Demo app
+**[Open the live demo](https://ecganomalydetection-monish.streamlit.app/)** (it may take a minute to wake up)
+
 ![The demo app showing a flagged ECG](reports/figures/app.png)
 
-Shows the score, the alert, the error heatmap and out-of-range measurements for six bundled examples (including a missed case and a false alarm) or an uploaded CSV. It needs no dataset download; with the dataset in `data/raw`, any PTB-XL test record can be chosen too. It also runs on Streamlit Community Cloud. To run it locally:
+Shows the score, the alert, the error heatmap and out-of-range measurements for six bundled examples (including a missed case and a false alarm) or an uploaded CSV. It needs no dataset download; with the dataset in `data/raw`, any PTB-XL test record can be chosen too. To run it locally:
 
 ```powershell
 .venv\Scripts\streamlit.exe run app\app.py --server.address localhost
